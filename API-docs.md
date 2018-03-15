@@ -27,7 +27,11 @@ Response body:
 
 Returns a list of all content titles and types for a specific course.
 
-Request header: `GET /course/:course_id`
+Request header: `GET /course/:course_id/`
+
+[alt] Request header: `GET /course/:course_id/section/:section_id` returns content where section_id is blank (course-level content) or is equal to :section_id
+
+[alt] Request header: `GET /course/:course_id/section-name/:section_name_id` returns content where section_name_id is blank (course/section-level content) or is equal to section_name_id
 
 Request body: none
 
@@ -41,13 +45,15 @@ Response body:
  "all_content":
  [
   {
-   "type": <string>,               # ex. "assignments", "lectures", "labs", "slides", "syllabus"
+   "type": <string>,                # ex. "assignments", "lectures", "labs", "slides", "syllabus"
    "content": 
     [
      {
-      "content_id": <string>,     # unique within the course. ex. "hw2", "arrays_lecture"
-      "content_title": <string>,  # ex. "Homework 2: Arrays in Practice"
-      "due_date": <string>,       # [optional] if this doesn't exists then no due date should be displayed
+      "content_id": <string>,      # unique within the course. ex. "hw2", "arrays_lecture", "security_activity"
+      "content_title": <string>,   # ex. "Homework 2: Arrays in Practice"
+      "due_date": <string>,        # [optional] if this doesn't exists then no due date should be displayed
+      "section_id": <string>,      # [optional] present if the content only applies to a particular section
+      "section_group_id": <string> # [optional] present if the content only applies to a particular subsection
      },
      ...
     ]
@@ -84,6 +90,8 @@ Response body:
  "content_id": <string>,        # unique within the course. ex. "hw2", "arrays_lecture"
  "content_title": <string>,     # ex. "Homework 2: Arrays in Practice"
  "due_date": <string>,          # [optional] if this doesn't exists then no due date should be displayed
+ "section_id": <string>,        # [optional] present if the content only applies to a particular section
+ "section_group_id": <string>   # [optional] present if the content only applies to a particular subsection
  "sections": 
  [
   {
@@ -144,6 +152,8 @@ Response body:
      "content_id": <string>,        # unique within the course. ex. "hw2", "arrays_lecture"
      "content_title": <string>,     # ex. "Homework 2: Arrays in Practice"
      "due_date": <string>,          # [optional] if this doesn't exists then no due date should be displayed
+     "section_id": <string>,        # [optional] present if the content only applies to a particular section
+     "section_group_id": <string>   # [optional] present if the content only applies to a particular subsection
      "sections": 
      [
       {
