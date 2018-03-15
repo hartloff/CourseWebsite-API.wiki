@@ -1,0 +1,186 @@
+### Introduction
+API for accessing course data
+
+#### getCourseList
+
+Returns a list of all available courses.
+
+Request header: `GET /course-list/`
+
+Request body: none
+
+Response body: 
+```
+[
+ { 
+  "course_id": <string>,        # unique id for each course 
+  "course_number": <string>,    # "cse250"
+  "semester": <string>,         # "s18" 'u' for summer courses
+  "title": <string>,            # "Data Structures"
+ },
+...
+]
+```
+
+
+#### getCourse
+
+Returns a list of all content titles and types for a specific course.
+
+Request header: `GET /course/:course_id`
+
+Request body: none
+
+Response body: 
+```
+{ 
+ "course_id": <string>,        # unique id for each course 
+ "course_number": <string>,    # "cse250"
+ "semester": <string>,         # "s18" 'u' for summer courses
+ "title": <string>,            # "Data Structures"
+ "all_content":
+ [
+  {
+   "type": <string>,               # ex. "assignments", "lectures", "labs", "slides", "syllabus"
+   "content": 
+    [
+     {
+      "content_id": <string>,     # unique within the course. ex. "hw2", "arrays_lecture"
+      "content_title": <string>,  # ex. "Homework 2: Arrays in Practice"
+      "due_date": <string>,       # [optional] if this doesn't exists then no due date should be displayed
+     },
+     ...
+    ]
+  },
+  ...
+ ],
+ "modules": 
+ [
+  {},...
+  # Custom modules that can be added to the course. Might be future tech. Previously implemented with flags as seen below
+  # "use_student_account": true,
+  # "student_options": false,
+  # "has_project": false,
+  # "use_autolab": true,
+  # "questions_enabled": true,
+  # "message": ""
+ ]
+}
+```
+
+
+#### getContent
+
+Get a specific piece of content for a course. 
+
+Request header: `GET /course/:course_id/:content_id`
+
+Request body: none
+
+Response body: 
+```
+{
+ "type": <string>,              # ex. "assignments", "lectures", "labs", "slides", "syllabus"
+ "content_id": <string>,        # unique within the course. ex. "hw2", "arrays_lecture"
+ "content_title": <string>,     # ex. "Homework 2: Arrays in Practice"
+ "due_date": <string>,          # [optional] if this doesn't exists then no due date should be displayed
+ "sections": 
+ [
+  {
+   "section_id": <string>,
+   "section_title": <string>,          
+   "section_content": <string>,  # The HTML to be displayed for this section
+   "referenced_sections": [{"course_id": <string>, "content_id": <string>, "section_id": <string>}]
+  },
+  ...
+ ]
+}
+```
+
+
+
+#### getSingleSection
+
+Get only 1 section from a piece of content. 
+
+Request header: `GET /course/:course_id/:content_id/:section_id`
+
+Request body: none
+
+Response body: 
+```
+{
+ "section_id": <string>,
+ "section_title": <string>,          
+ "section_content": <string>,  # The HTML to be displayed for this section
+ "referenced_sections": [{"course_id": <string>, "content_id": <string>, "section_id": <string>}]
+}
+```
+
+
+#### getCourseObject
+
+Returns an object containing all the information for a given course
+
+Request header: `GET /course/object/:course_id`
+
+Request body: none
+
+Response body: 
+```
+{
+ "course_id": <string>,      
+ "course_number": <string>,  
+ "semester": <string>,        
+ "title": <string>, 
+ "all_content": 
+ [
+  {
+  "type": <string>,              # ex. "assignments", "lectures", "labs", "slides", "syllabus"
+  "content": 
+   [
+    {
+     "type": <string>,              # ex. "assignments", "lectures", "labs", "slides", "syllabus"
+     "content_id": <string>,        # unique within the course. ex. "hw2", "arrays_lecture"
+     "content_title": <string>,     # ex. "Homework 2: Arrays in Practice"
+     "due_date": <string>,          # [optional] if this doesn't exists then no due date should be displayed
+     "sections": 
+     [
+      {
+       "section_id": <string>,
+       "section_title": <string>,          
+       "section_content": <string>,  # The HTML to be displayed for this section
+       "referenced_sections": [{"course_id": <string>, "content_id": <string>, "section_id": <string>}]
+      },
+      ...
+     ]
+    },
+    ...
+   ],
+   ...
+  },
+  ...
+ ],
+ "modules": 
+ [
+  {},...
+ ]
+}
+```
+
+
+
+#### addOrUpdateCourse
+
+Update a course. If a course with this course_id does not exists, create it.
+
+Request header: `POST /course/update`
+
+Request body: Course Object
+
+Response body: 
+```
+{
+ "message": <string>  # "success" or an error message
+}
+```
