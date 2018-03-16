@@ -184,6 +184,8 @@ Response body:
 
 Update a course. If a course with this course_id does not exists, create it.
 
+Warning: The entire course object must be sent. Any missing content will be removed.
+
 Request header: `POST /course/update`
 
 Request body: Course Object
