@@ -29,9 +29,9 @@ Returns a list of all content titles and types for a specific course.
 
 Request header: `GET /course/:course_id/`
 
-[alt] Request header: `GET /course/:course_id/section/:section_id` returns content where section_id is blank (course-level content) or is equal to :section_id
+[alt] [!not yet implemented] Request header: `GET /course/:course_id/section/:section_id` returns content where section_id is blank (course-level content) or is equal to :section_id
 
-[alt] Request header: `GET /course/:course_id/section-name/:section_name_id` returns content where section_name_id is blank (course/section-level content) or is equal to section_name_id
+[alt] [!not yet implemented] Request header: `GET /course/:course_id/section-name/:section_name_id` returns content where section_name_id is blank (course/section-level content) or is equal to section_name_id
 
 Request body: none
 
