@@ -191,6 +191,7 @@ Request header: `POST /course/update`
 Request body: 
 ```
 {
+ "api_key": <string>,
  "course_object": <CourseObject>
 }
 ```
