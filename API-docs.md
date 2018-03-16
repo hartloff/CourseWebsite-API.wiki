@@ -49,8 +49,9 @@ Response body:
    "content": 
     [
      {
+      "type": <string>,
       "content_id": <string>,      # unique within the course. ex. "hw2", "arrays_lecture", "security_activity"
-      "title": <string>,   # ex. "Homework 2: Arrays in Practice"
+      "title": <string>,           # ex. "Homework 2: Arrays in Practice"
       "due_date": <string>,        # [optional] if this doesn't exists then no due date should be displayed
       "section_id": <string>,      # [optional] present if the content only applies to a particular section
       "section_group_id": <string> # [optional] present if the content only applies to a particular subsection
