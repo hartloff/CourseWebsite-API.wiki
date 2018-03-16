@@ -188,7 +188,12 @@ Warning: The entire course object must be sent. Any missing content will be remo
 
 Request header: `POST /course/update`
 
-Request body: Course Object
+Request body: 
+```
+{
+ "course_object": <CourseObject>
+}
+```
 
 Response body: 
 ```
