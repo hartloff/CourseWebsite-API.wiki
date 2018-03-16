@@ -49,7 +49,7 @@ Response body:
    "content": 
     [
      {
-      "type": <string>,
+      "type": <string>,            # can be different than the type one level up (though it probably shouldn't be in the future)
       "content_id": <string>,      # unique within the course. ex. "hw2", "arrays_lecture", "security_activity"
       "title": <string>,           # ex. "Homework 2: Arrays in Practice"
       "due_date": <string>,        # [optional] if this doesn't exists then no due date should be displayed
