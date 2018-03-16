@@ -50,7 +50,7 @@ Response body:
     [
      {
       "content_id": <string>,      # unique within the course. ex. "hw2", "arrays_lecture", "security_activity"
-      "content_title": <string>,   # ex. "Homework 2: Arrays in Practice"
+      "title": <string>,   # ex. "Homework 2: Arrays in Practice"
       "due_date": <string>,        # [optional] if this doesn't exists then no due date should be displayed
       "section_id": <string>,      # [optional] present if the content only applies to a particular section
       "section_group_id": <string> # [optional] present if the content only applies to a particular subsection
@@ -88,7 +88,7 @@ Response body:
 {
  "type": <string>,              # ex. "assignments", "lectures", "labs", "slides", "syllabus"
  "content_id": <string>,        # unique within the course. ex. "hw2", "arrays_lecture"
- "content_title": <string>,     # ex. "Homework 2: Arrays in Practice"
+ "title": <string>,     # ex. "Homework 2: Arrays in Practice"
  "due_date": <string>,          # [optional] if this doesn't exists then no due date should be displayed
  "section_id": <string>,        # [optional] present if the content only applies to a particular section
  "section_group_id": <string>   # [optional] present if the content only applies to a particular subsection
@@ -150,7 +150,7 @@ Response body:
     {
      "type": <string>,              # ex. "assignments", "lectures", "labs", "slides", "syllabus"
      "content_id": <string>,        # unique within the course. ex. "hw2", "arrays_lecture"
-     "content_title": <string>,     # ex. "Homework 2: Arrays in Practice"
+     "title": <string>,     # ex. "Homework 2: Arrays in Practice"
      "due_date": <string>,          # [optional] if this doesn't exists then no due date should be displayed
      "section_id": <string>,        # [optional] present if the content only applies to a particular section
      "section_group_id": <string>   # [optional] present if the content only applies to a particular subsection
