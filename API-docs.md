@@ -16,7 +16,7 @@ Response body:
   "course_id": <string>,        # unique id for each course 
   "course_number": <string>,    # "cse250"
   "semester": <string>,         # "s18" 'u' for summer courses
-  "title": <string>,            # "Data Structures"
+  "title": <string>             # "Data Structures"
  },
 ...
 ]
@@ -89,7 +89,7 @@ Response body:
 {
  "type": <string>,              # ex. "assignments", "lectures", "labs", "slides", "syllabus"
  "content_id": <string>,        # unique within the course. ex. "hw2", "arrays_lecture"
- "title": <string>,     # ex. "Homework 2: Arrays in Practice"
+ "title": <string>,             # ex. "Homework 2: Arrays in Practice"
  "due_date": <string>,          # [optional] if this doesn't exists then no due date should be displayed
  "section_id": <string>,        # [optional] present if the content only applies to a particular section
  "section_group_id": <string>   # [optional] present if the content only applies to a particular subsection
@@ -180,7 +180,6 @@ Response body:
 ```
 
 
-
 #### addOrUpdateCourse
 
 Update a course. If a course with this course_id does not exists, create it.
@@ -195,6 +194,112 @@ Request body:
  "api_key": <string>,
  "course_object": <CourseObject>
 }
+```
+
+Response body: 
+```
+{
+ "message": <string>  # "success" or an error message
+}
+```
+
+
+#### getInstructors
+
+Returns all instructors for a specific course.
+
+Request header: `GET /instructors/:course_id/`
+
+Request body: none
+
+Response body: 
+```
+[
+ { 
+  "instructor_id": <string>,    # Unique id for each instructor/TA 
+  "type": <string>,             # Ex: "Instructor", "TA"
+  "name": <string>,             # Full name of instructor
+  "email": <string>
+ },
+...
+]
+```
+
+#### addInstructor
+
+Add an instructor to the system
+
+Request header: `POST /office-hours/`
+
+Request body:
+```
+ { 
+  "instructor_id": <string>,   # Unique id for each instructor/TA 
+  "type": <string>,            # Ex: "Instructor", "TA"
+  "name": <string>,            # Full name of instructor
+  "email": <string>
+ }
+```
+
+Response body: 
+```
+{
+ "message": <string>  # "success" or an error message
+}
+```
+
+#### assignInstructor
+
+Assigns an instructor to a course
+
+Request header: `POST /assign-instructor/`
+
+Request body:
+```
+ { 
+  "instructor_id": <string>,   # Unique id for each instructor/TA 
+  "course_id": <string>        # unique id for each course 
+ }
+```
+
+#### getOfficeHours
+
+Returns all office hours for a specific course.
+
+Request header: `GET /office-hours/:course_id/`
+
+Request body: none
+
+Response body: 
+```
+[
+ { 
+  "instructor_id": <string>,   # Unique id for each instructor/TA 
+  "weekday": <string>,         # One of "M", "T", "W", "R", "F", "S", "U"
+  "location": <string>,        # Ex: "Davis 201"
+  "time_start": <string>,      # Format is "HH:MM" ex: 14:00 for 2pm
+  "time_end": <string>         # Format is "HH:MM" ex: 15:00 for 3pm
+ },
+...
+]
+```
+
+#### addOfficeHour
+
+Returns all office hours for a specific course.
+
+Request header: `POST /office-hours/:course_id/`
+
+Request body:
+```
+ { 
+  "course_id": <string>,       # unique id for each course 
+  "instructor_id": <string>,   # Unique id for each instructor/TA 
+  "weekday": <string>,         # One of "M", "T", "W", "R", "F", "S", "U"
+  "location": <string>,        # Ex: "Davis 201"
+  "time_start": <string>,      # Format is "HH:MM" ex: 14:00 for 2pm
+  "time_end": <string>         # Format is "HH:MM" ex: 15:00 for 3pm
+ }
 ```
 
 Response body: 
