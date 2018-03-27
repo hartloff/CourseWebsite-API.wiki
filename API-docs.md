@@ -234,6 +234,7 @@ Request header: `POST /office-hours/`
 Request body:
 ```
  { 
+  "api_key": <string>,
   "instructor_id": <string>,   # Unique id for each instructor/TA 
   "type": <string>,            # Ex: "Instructor", "TA"
   "name": <string>,            # Full name of instructor
@@ -257,6 +258,7 @@ Request header: `POST /assign-instructor/`
 Request body:
 ```
  { 
+  "api_key": <string>,
   "instructor_id": <string>,   # Unique id for each instructor/TA 
   "course_id": <string>        # unique id for each course 
  }
@@ -293,6 +295,7 @@ Request header: `POST /office-hours/:course_id/`
 Request body:
 ```
  { 
+  "api_key": <string>,
   "course_id": <string>,       # unique id for each course 
   "instructor_id": <string>,   # Unique id for each instructor/TA 
   "weekday": <string>,         # One of "M", "T", "W", "R", "F", "S", "U"
