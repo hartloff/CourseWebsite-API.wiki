@@ -29,10 +29,6 @@ Returns a list of all content titles and types for a specific course.
 
 Request header: `GET /course/:course_id/`
 
-[alt] [!not yet implemented] Request header: `GET /course/:course_id/section/:section_id` returns content where section_id is blank (course-level content) or is equal to :section_id
-
-[alt] [!not yet implemented] Request header: `GET /course/:course_id/section-name/:section_name_id` returns content where section_name_id is blank (course/section-level content) or is equal to section_name_id
-
 Request body: none
 
 Response body: 
@@ -127,6 +123,26 @@ Response body:
 ```
 
 
+#### updateSingleSection
+
+Update 1 section of content. This should be used to allow instructors to easily make changes to the content while viewing any section
+
+Request header: `POST /update-section`
+
+Request body: none
+
+Response body: 
+```
+{
+ "course_id": <string>,         # unique id for each course 
+ "content_id": <string>,        # unique within the course. ex. "hw2", "arrays_lecture"
+ "section_id": <string>,
+ "section_title": <string>,          
+ "section_content": <string>,   # The HTML to be displayed for this section
+ "referenced_sections": [{"course_id": <string>, "content_id": <string>, "section_id": <string>}]
+}
+```
+
 #### getCourseObject
 
 Returns an object containing all the information for a given course
@@ -182,7 +198,7 @@ Response body:
 
 #### addOrUpdateCourse
 
-Update a course. If a course with this course_id does not exists, create it.
+Update a course. If a course with this course_id does not exist it is created
 
 Warning: The entire course object must be sent. Any missing content will be removed.
 
@@ -227,7 +243,7 @@ Response body:
 
 #### addInstructor
 
-Add an instructor to the system
+Add an instructor to the system. If a user with this instructor_id already exists that record will be updated with the values
 
 Request header: `POST /add-instructor/`
 
@@ -264,6 +280,41 @@ Request body:
  }
 ```
 
+#### unassignInstructor
+
+Un-assigns an instructor from a course
+
+Request header: `POST /unassign-instructor/`
+
+Request body:
+```
+ { 
+  "api_key": <string>,
+  "instructor_id": <string>,   # Unique id for each instructor/TA 
+  "course_id": <string>        # unique id for each course 
+ }
+```
+
+#### getInstructorAssignments
+
+Returns all the assignments for all instructors and courses
+
+Request header: `GET /get-instructor-assignments/`
+
+Request body: none
+
+Response body: 
+```
+[
+ { 
+  "instructor_id": <string>,   # Unique id for each instructor/TA 
+  "course_id": <string>        # unique id for each course 
+ },
+...
+]
+```
+
+
 #### getOfficeHours
 
 Returns all office hours for a specific course.
@@ -288,9 +339,9 @@ Response body:
 
 #### addOfficeHour
 
-Returns all office hours for a specific course.
+Add a single office hour
 
-Request header: `POST /office-hours/:course_id/`
+Request header: `POST /add-office-hour`
 
 Request body:
 ```
@@ -302,6 +353,31 @@ Request body:
   "location": <string>,        # Ex: "Davis 201"
   "time_start": <string>,      # Format is "HH:MM" ex: 14:00 for 2pm
   "time_end": <string>         # Format is "HH:MM" ex: 15:00 for 3pm
+ }
+```
+
+Response body: 
+```
+{
+ "message": <string>  # "success" or an error message
+}
+```
+
+
+#### removeOfficeHour
+
+Removes an office hour. You can send additional parameters as long as the following are included. The required parameters listed are the minimum needed to uniquely identify and office hour
+
+Request header: `POST /remove-office-hour`
+
+Request body:
+```
+ { 
+  "api_key": <string>,
+  "course_id": <string>,       # unique id for each course 
+  "instructor_id": <string>,   # Unique id for each instructor/TA 
+  "weekday": <string>,         # One of "M", "T", "W", "R", "F", "S", "U"
+  "time_start": <string>      # Format is "HH:MM" ex: 14:00 for 2pm
  }
 ```
 
