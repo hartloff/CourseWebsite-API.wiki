@@ -229,7 +229,7 @@ Response body:
 
 Add an instructor to the system
 
-Request header: `POST /office-hours/`
+Request header: `POST /add-instructor/`
 
 Request body:
 ```
