@@ -94,7 +94,7 @@ Request body:
  "start_timestamp": <integer>,       # Unix timestamp in ms (ex: 1518526946432). By default, all content in a category should be sorted by this start time 
  "end_timestamp": <integer>,         # [optional] Unix timestamp in ms (ex: 1518526946432)
  "due_timestamp": <integer>,         # [optional] Unix timestamp in ms (ex: 1518526946432)
- "referenced_sections": [{"content_id": <string>,...]
+ "referenced_sections": [{"content_id": <string>,...]  # [optional]
 }
 ```
 
