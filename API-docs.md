@@ -22,6 +22,29 @@ Response body:
 ]
 ```
 
+#### updateCourse
+
+Update the details for a course. If a course with this id does not exist it will be created
+
+Request header: `POST /update-course`
+
+Request body: 
+```
+ { 
+  "course_id": <string>,        # unique id for each course 
+  "course_number": <string>,    # "cse250"
+  "semester": <string>,         # "s18" 'u' for summer courses
+  "title": <string>             # "Data Structures"
+ }
+```
+
+Response body: 
+```
+{
+ "message": <string>  # "success" or an error message
+}
+```
+
 
 #### getSingleContent
 
@@ -60,6 +83,7 @@ Request body:
 ```
 {
  "content_id": <string>,             # Unique id for this content
+ "course_id": <string>,
  "title": <string>,
  "url": <string>,                    # If the format of this content is "link", the url for that link will be here
  "text_content": <string>,           # If the type of this content is text or html, the content will be here
@@ -81,9 +105,9 @@ Response body:
 }
 ```
 
-#### getCourse
+#### getContentbyCourse
 
-Returns a list of all content titles and types for a specific course.
+Returns a list of all content for a course.
 
 Request header: `GET /course/:course_id/`
 
@@ -91,153 +115,23 @@ Request body: none
 
 Response body: 
 ```
-{ 
- "course_id": <string>,        # unique id for each course 
- "course_number": <string>,    # "cse250"
- "semester": <string>,         # "s18" 'u' for summer courses
- "title": <string>,            # "Data Structures"
- "all_content":
- [
-  {
-   "type": <string>,                # ex. "assignments", "lectures", "labs", "slides", "syllabus"
-   "content": 
-    [
-     {
-      "type": <string>,            # can be different than the type one level up (though it probably shouldn't be in the future)
-      "content_id": <string>,      # unique within the course. ex. "hw2", "arrays_lecture", "security_activity"
-      "title": <string>,           # ex. "Homework 2: Arrays in Practice"
-      "due_date": <string>,        # [optional] if this doesn't exists then no due date should be displayed
-      "section_id": <string>,      # [optional] present if the content only applies to a particular section
-      "section_group_id": <string> # [optional] present if the content only applies to a particular subsection
-     },
-     ...
-    ]
-  },
-  ...
- ],
- "modules": 
- [
-  {},...
-  # Custom modules that can be added to the course. Might be future tech. Previously implemented with flags as seen below
-  # "use_student_account": true,
-  # "student_options": false,
-  # "has_project": false,
-  # "use_autolab": true,
-  # "questions_enabled": true,
-  # "message": ""
- ]
-}
+[<content_objects>]  # Array of content objects following the schema for a piece of content
 ```
 
 
-#### getContent
+#### getContentbyCategory
 
-Get a specific piece of content for a course. 
+Get all content for a category of a course course. 
 
-Request header: `GET /course/:course_id/:content_id`
+Request header: `GET /course/:course_id/:category`
 
 Request body: none
 
 Response body: 
 ```
-{
- "type": <string>,              # ex. "assignments", "lectures", "labs", "slides", "syllabus"
- "content_id": <string>,        # unique within the course. ex. "hw2", "arrays_lecture"
- "title": <string>,             # ex. "Homework 2: Arrays in Practice"
- "due_date": <string>,          # [optional] if this doesn't exists then no due date should be displayed
- "section_id": <string>,        # [optional] present if the content only applies to a particular section
- "section_group_id": <string>   # [optional] present if the content only applies to a particular subsection
- "sections": 
- [
-  {
-   "section_id": <string>,
-   "section_title": <string>,          
-   "section_content": <string>,  # The HTML to be displayed for this section
-   "referenced_sections": [{"course_id": <string>, "content_id": <string>, "section_id": <string>}]
-  },
-  ...
- ]
-}
+[<content_objects>]  # Array of content objects following the schema for a piece of content
 ```
 
-
-
-
-#### getCourseObject
-
-Returns an object containing all the information for a given course
-
-Request header: `GET /course/object/:course_id`
-
-Request body: none
-
-Response body: 
-```
-{
- "course_id": <string>,      
- "course_number": <string>,  
- "semester": <string>,        
- "title": <string>, 
- "all_content": 
- [
-  {
-  "type": <string>,              # ex. "assignments", "lectures", "labs", "slides", "syllabus"
-  "content": 
-   [
-    {
-     "type": <string>,              # ex. "assignments", "lectures", "labs", "slides", "syllabus"
-     "content_id": <string>,        # unique within the course. ex. "hw2", "arrays_lecture"
-     "title": <string>,     # ex. "Homework 2: Arrays in Practice"
-     "due_date": <string>,          # [optional] if this doesn't exists then no due date should be displayed
-     "section_id": <string>,        # [optional] present if the content only applies to a particular section
-     "section_group_id": <string>   # [optional] present if the content only applies to a particular subsection
-     "sections": 
-     [
-      {
-       "section_id": <string>,
-       "section_title": <string>,          
-       "section_content": <string>,  # The HTML to be displayed for this section
-       "referenced_sections": [{"course_id": <string>, "content_id": <string>, "section_id": <string>}]
-      },
-      ...
-     ]
-    },
-    ...
-   ],
-   ...
-  },
-  ...
- ],
- "modules": 
- [
-  {},...
- ]
-}
-```
-
-
-#### addOrUpdateCourse
-
-Update a course. If a course with this course_id does not exist it is created
-
-Warning: The entire course object must be sent. Any missing content will be removed.
-
-Request header: `POST /course/update`
-
-Request body: 
-```
-{
- "api_key": <string>,
- "course_object": <CourseObject>
-}
-```
-
-Response body: 
-```
-{
- "message": <string>  # "success" or an error message
-}
-```
 
 
 #### getInstructors
