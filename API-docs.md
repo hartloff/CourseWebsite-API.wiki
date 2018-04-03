@@ -23,6 +23,64 @@ Response body:
 ```
 
 
+#### getSingleContent
+
+Get only 1 piece of content from a piece of content. 
+
+Request header: `GET /content/:content_id/`
+
+Request body: none
+
+Response body: 
+```
+{
+ "content_id": <string>,             # Unique id for this content
+ "title": <string>,
+ "url": <string>,                    # If the format of this content is "link", the url for that link will be here
+ "text_content": <string>,           # If the type of this content is text or html, the content will be here
+ "type": <string>,                   # ex: "Assessment", "Training", "Resources", "Syllabus", "Learning Outcome", "Content Type"
+ "category": <string>,               # ex: "hw1", "methods"
+ "status": <string>,                 # ex: "released", "hidden"
+ "format": <string>,                 # ex: "link, "html"
+ "start_timestamp": <integer>,       # Unix timestamp in ms (ex: 1518526946432). By default, all content in a category should be sorted by this start time 
+ "end_timestamp": <integer>,         # [optional] Unix timestamp in ms (ex: 1518526946432)
+ "due_timestamp": <integer>,         # [optional] Unix timestamp in ms (ex: 1518526946432)
+ "referenced_sections": [{"content_id": <string>,...]
+}
+```
+
+
+#### updateSingleContent
+
+Update 1 piece of content. If a content with this id does not exist it will be created
+
+Request header: `POST /update-content`
+
+Request body: 
+```
+{
+ "content_id": <string>,             # Unique id for this content
+ "title": <string>,
+ "url": <string>,                    # If the format of this content is "link", the url for that link will be here
+ "text_content": <string>,           # If the type of this content is text or html, the content will be here
+ "type": <string>,                   # ex: "Assessment", "Training", "Resources", "Syllabus", "Learning Outcome", "Content Type"
+ "category": <string>,               # ex: "hw1", "methods"
+ "status": <string>,                 # ex: "released", "hidden"
+ "format": <string>,                 # ex: "link, "html"
+ "start_timestamp": <integer>,       # Unix timestamp in ms (ex: 1518526946432). By default, all content in a category should be sorted by this start time 
+ "end_timestamp": <integer>,         # [optional] Unix timestamp in ms (ex: 1518526946432)
+ "due_timestamp": <integer>,         # [optional] Unix timestamp in ms (ex: 1518526946432)
+ "referenced_sections": [{"content_id": <string>,...]
+}
+```
+
+Response body: 
+```
+{
+ "message": <string>  # "success" or an error message
+}
+```
+
 #### getCourse
 
 Returns a list of all content titles and types for a specific course.
@@ -104,44 +162,6 @@ Response body:
 
 
 
-#### getSingleSection
-
-Get only 1 section from a piece of content. 
-
-Request header: `GET /course/:course_id/:content_id/:section_id`
-
-Request body: none
-
-Response body: 
-```
-{
- "section_id": <string>,
- "section_title": <string>,          
- "section_content": <string>,  # The HTML to be displayed for this section
- "referenced_sections": [{"course_id": <string>, "content_id": <string>, "section_id": <string>}]
-}
-```
-
-
-#### updateSingleSection
-
-Update 1 section of content. This should be used to allow instructors to easily make changes to the content while viewing any section
-
-Request header: `POST /update-section`
-
-Request body: none
-
-Response body: 
-```
-{
- "course_id": <string>,         # unique id for each course 
- "content_id": <string>,        # unique within the course. ex. "hw2", "arrays_lecture"
- "section_id": <string>,
- "section_title": <string>,          
- "section_content": <string>,   # The HTML to be displayed for this section
- "referenced_sections": [{"course_id": <string>, "content_id": <string>, "section_id": <string>}]
-}
-```
 
 #### getCourseObject
 
