@@ -58,17 +58,18 @@ Response body:
 ```
 {
  "content_id": <string>,             # Unique id for this content
+ "course_id": <string>,
  "title": <string>,
- "url": <string>,                    # If the format of this content is "link", the url for that link will be here
  "text_content": <string>,           # If the type of this content is text or html, the content will be here
  "type": <string>,                   # ex: "Assessment", "Training", "Resources", "Syllabus", "Learning Outcome", "Content Type"
  "category": <string>,               # ex: "hw1", "methods"
  "status": <string>,                 # ex: "released", "hidden"
  "format": <string>,                 # ex: "link, "html"
  "start_timestamp": <integer>,       # Unix timestamp in ms (ex: 1518526946432). By default, all content in a category should be sorted by this start time 
+ "url": <string>,                    # [optional] If the format of this content is "link", the url for that link will be here
  "end_timestamp": <integer>,         # [optional] Unix timestamp in ms (ex: 1518526946432)
  "due_timestamp": <integer>,         # [optional] Unix timestamp in ms (ex: 1518526946432)
- "referenced_sections": [{"content_id": <string>,...]
+ "referenced_sections": [{"content_id": <string>,...]  # [optional]
 }
 ```
 
@@ -85,13 +86,13 @@ Request body:
  "content_id": <string>,             # Unique id for this content
  "course_id": <string>,
  "title": <string>,
- "url": <string>,                    # If the format of this content is "link", the url for that link will be here
  "text_content": <string>,           # If the type of this content is text or html, the content will be here
  "type": <string>,                   # ex: "Assessment", "Training", "Resources", "Syllabus", "Learning Outcome", "Content Type"
  "category": <string>,               # ex: "hw1", "methods"
  "status": <string>,                 # ex: "released", "hidden"
  "format": <string>,                 # ex: "link, "html"
  "start_timestamp": <integer>,       # Unix timestamp in ms (ex: 1518526946432). By default, all content in a category should be sorted by this start time 
+ "url": <string>,                    # [optional] If the format of this content is "link", the url for that link will be here
  "end_timestamp": <integer>,         # [optional] Unix timestamp in ms (ex: 1518526946432)
  "due_timestamp": <integer>,         # [optional] Unix timestamp in ms (ex: 1518526946432)
  "referenced_sections": [{"content_id": <string>,...]  # [optional]
