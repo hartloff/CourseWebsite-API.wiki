@@ -137,9 +137,9 @@ Response body:
 
 #### getInstructors
 
-Returns all instructors for a specific course.
+Returns all instructors
 
-Request header: `GET /instructors/:course_id/`
+Request header: `GET /instructors/`
 
 Request body: none
 
